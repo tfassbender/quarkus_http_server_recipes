@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_background">#FFF5B942</color>
+    <!-- Window background before Compose draws (AppColors.bg). -->
+    <color name="window_background">#FF15181B</color>
+</resources>
