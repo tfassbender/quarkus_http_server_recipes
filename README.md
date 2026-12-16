@@ -18,6 +18,12 @@ A small Quarkus HTTP server that serves a directory of Markdown recipes as a sin
 - **In-memory index** — all recipes are parsed and rendered once per sync, so requests never touch the file system.
 - **Safe rendering** — raw HTML in recipe files is escaped, so recipes can't inject scripts.
 
+## Android app
+
+`android/` contains a native Android app for phones and tablets, a second client of the same server. See [android/README.md](android/README.md) and the [mockups](doc/mockups/README.md).
+
+It reads the unchanged recipe files from `GET /recipes/<name>/raw` and parses them itself. Recipe links of the website open in the app, which `/.well-known/assetlinks.json` allows.
+
 ## Recipe file format
 
 Recipes are plain `.txt` files containing Markdown. The displayed name is the file's first `# Heading`; if there is none, the filename (without `.txt`) is used as a fallback.

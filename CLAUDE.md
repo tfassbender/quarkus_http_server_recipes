@@ -15,6 +15,8 @@ A small Quarkus HTTP server that lists `.txt` markdown files from a configurable
 
 Tests: `./gradlew test` (single test: `./gradlew test --tests "FQCN.method"`). `@QuarkusTest`s use the `%test` profile, which reads fixtures from `src/test/resources/recipes` with git disabled.
 
+Android app: a separate Gradle build in `android/` (own wrapper, Android Studio's JDK); commands and structure are in `android/README.md`. Its `domain/RecipeParser` mirrors the metadata and heading rules of the server's `RecipeParser`, so change both together.
+
 ## Configuration
 
 All keys live under the `recipes.*` prefix and are mapped by `config/RecipesConfig` (`@ConfigMapping`): `recipes.path`, optional `recipes.git.{remote,branch,username,token}`, and `recipes.sync.{interval,manual-cooldown}`. See the README for details. The dev value is in `src/main/resources/application.properties`; the deployment pattern overrides it via an external `config/application.properties` placed next to `quarkus-run.jar`.
