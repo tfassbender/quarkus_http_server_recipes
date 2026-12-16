@@ -732,10 +732,10 @@
 <dialog id="help-dialog" class="app-dialog">
   <h2>Hilfe &ndash; Rezeptdateien</h2>
 
-  <p>Rezepte werden als einfache <code>.txt</code>-Dateien im konfigurierten Rezepteverzeichnis abgelegt. Der Dateiname (ohne <code>.txt</code>) wird als Rezeptname angezeigt.</p>
+  <p>Rezepte werden als einfache <code>.txt</code>-Dateien im konfigurierten Rezepteverzeichnis abgelegt. Als Rezeptname wird die erste Überschrift (<code># Titel</code>) angezeigt. Fehlt sie, wird der Dateiname (ohne <code>.txt</code>) verwendet.</p>
 
   <h3>Tags (optional)</h3>
-  <p>Tags werden in der <strong>ersten Zeile</strong> der Datei als HTML-Kommentar angegeben. So werden sie weder im gerenderten Rezept angezeigt noch als Markdown-Überschrift interpretiert.</p>
+  <p>Tags werden am <strong>Dateianfang</strong> (vor allen anderen Inhalten, die Reihenfolge mit Bild-Zeilen ist egal) als HTML-Kommentar angegeben. So werden sie weder im gerenderten Rezept angezeigt noch als Markdown-Überschrift interpretiert.</p>
   <pre>&lt;!--tags: #pasta #vegetarisch--&gt;
 # Spaghetti Aglio e Olio
 ...</pre>
@@ -831,6 +831,7 @@
   const FAVORITES_KEY = 'recipes:favorites';
   const HASH_PREFIX = '#/recipe/';
   let allRecipes = [];
+  let recipesLoaded = false;
   let currentRecipe = null;
   let favorites = loadFavorites();
 
@@ -865,7 +866,9 @@
       .then(response => response.json())
       .then(data => {
         allRecipes = data;
-        renderRecipeList(data);
+        recipesLoaded = true;
+        // the list is also reloaded after a sync, when a search text may be entered
+        renderRecipeList(filterRecipes(document.getElementById('search').value));
         const fromHash = recipeFromHash();
         if (fromHash) selectRecipe(fromHash, false);
       })
@@ -1350,6 +1353,7 @@
     const link = document.getElementById('random-recipe-link');
     let candidates = [];
     let picked = null;
+    let failed = false;
     let requestId = 0;
     const pickNext = () => {
       picked = pickRandomRecipe(candidates, picked);
@@ -1368,9 +1372,19 @@
       findRandomCandidates(filter).then(recipes => {
         // results of outdated filters can arrive late while typing; only the latest one counts
         if (currentRequest !== requestId) return;
+        failed = false;
         candidates = recipes;
         document.getElementById('random-count').textContent = recipes.length === 1 ? '1 passendes Rezept.' : `${recipes.length} passende Rezepte.`;
         pickNext();
+      }).catch(error => {
+        console.error(error);
+        if (currentRequest !== requestId) return;
+        failed = true;
+        candidates = [];
+        picked = null;
+        document.getElementById('random-count').textContent = '';
+        link.textContent = 'Die Rezepte konnten nicht geladen werden.';
+        link.disabled = true;
       });
     };
     const debouncedFilter = debounce(applyFilter, 200);
@@ -1386,7 +1400,8 @@
       // re-run on every open, since the recipes may have changed through a sync
       applyFilter();
     };
-    document.getElementById('random-next').onclick = pickNext;
+    // after a failed request there is nothing to pick from, so the button tries again
+    document.getElementById('random-next').onclick = () => failed ? applyFilter() : pickNext();
     link.onclick = () => {
       dialog.close();
       selectRecipe(picked.name, true);
@@ -1398,6 +1413,7 @@
    * ingredient search (same stemming and wildcard rules); a result only counts if every ingredient was found.
    */
   function findRandomCandidates(filter) {
+    if (!recipesLoaded) return Promise.reject(new Error('The recipe list is not loaded'));
     if (!filter.trim()) return Promise.resolve(allRecipes);
     return fetch(`/recipes/search?q=${encodeURIComponent(filter)}`)
       .then(response => {
@@ -1409,10 +1425,6 @@
             .filter(r => r.score === result.ingredientCount)
             .map(r => r.name));
         return allRecipes.filter(r => names.has(r.name));
-      })
-      .catch(error => {
-        console.error(error);
-        return [];
       });
   }
 
