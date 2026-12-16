@@ -1,1 +1,109 @@
-<?xml version="1.0" encoding="utf-8"?><resources><string name="app_name">Rezepte</string></resources>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rezepte</string>
+
+    <!-- Navigation -->
+    <string name="tab_recipes">Rezepte</string>
+    <string name="tab_ingredients">Zutaten</string>
+    <string name="tab_random">Zufall</string>
+    <string name="back">Zurück</string>
+    <string name="close">Schließen</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="clear_input">Eingabe leeren</string>
+
+    <!-- Recipe list -->
+    <string name="search_recipes">Rezepte suchen</string>
+    <string name="search_recipes_hint">Name oder #tag</string>
+    <string name="show_all_tags">Alle Tags anzeigen</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_favorites">Favoriten</string>
+    <string name="filter_untagged">Andere</string>
+    <plurals name="recipe_count">
+        <item quantity="one">%d Rezept</item>
+        <item quantity="other">%d Rezepte</item>
+    </plurals>
+    <string name="no_recipes_found">Keine passenden Rezepte gefunden.</string>
+    <string name="no_favorites">Noch keine Favoriten. Tippe bei einem Rezept auf den Stern.</string>
+    <string name="add_favorite">Als Favorit markieren</string>
+    <string name="remove_favorite">Favorit entfernen</string>
+
+    <!-- Menu -->
+    <string name="menu">Menü</string>
+    <string name="sync_now">Rezepte jetzt aktualisieren</string>
+    <string name="keep_screen_on">Bildschirm anlassen</string>
+    <string name="on">An</string>
+    <string name="off">Aus</string>
+    <string name="search_help">Hilfe zur Suche</string>
+
+    <!-- Sync status -->
+    <string name="updated">Aktualisiert %s</string>
+    <string name="updated_with_error">Aktualisiert %s (letzter Versuch fehlgeschlagen)</string>
+    <string name="never_updated">Noch nicht aktualisiert</string>
+    <string name="just_now">gerade eben</string>
+    <string name="minutes_ago">vor %d Min.</string>
+    <string name="hours_ago">vor %d Std.</string>
+    <string name="on_date">am %s</string>
+    <string name="syncing">Wird aktualisiert …</string>
+    <string name="sync_cooldown_title">Bitte kurz warten</string>
+    <plurals name="sync_cooldown">
+        <item quantity="one">Die Rezepte wurden gerade erst aktualisiert. Versuche es in %d Sekunde erneut.</item>
+        <item quantity="other">Die Rezepte wurden gerade erst aktualisiert. Versuche es in %d Sekunden erneut.</item>
+    </plurals>
+    <string name="sync_failed_title">Aktualisierung fehlgeschlagen</string>
+
+    <!-- Errors -->
+    <string name="error_network">Der Server ist nicht erreichbar.</string>
+    <string name="error_server">Serverfehler (%d)</string>
+    <string name="error_unexpected">Die Antwort des Servers ist ungültig.</string>
+    <string name="error_not_found">Dieses Rezept gibt es nicht (mehr).</string>
+    <string name="recipe_not_found_title">Rezept nicht gefunden</string>
+
+    <!-- Recipe -->
+    <string name="choose_recipe">Wähle ein Rezept aus der Liste aus, um es anzuzeigen.</string>
+    <string name="share_link">Link teilen</string>
+    <string name="open_image">Bild im Vollbild öffnen</string>
+    <string name="less">Weniger</string>
+    <string name="more">Mehr</string>
+    <string name="factor">%s Menge</string>
+    <plurals name="portions">
+        <item quantity="one">%d Portion</item>
+        <item quantity="other">%d Portionen</item>
+    </plurals>
+    <plurals name="persons">
+        <item quantity="one">%d Person</item>
+        <item quantity="other">%d Personen</item>
+    </plurals>
+    <string name="pieces">%d Stück</string>
+    <string name="scaled_note">Mengen im Zubereitungstext bleiben unverändert.</string>
+    <string name="reset">Zurücksetzen</string>
+
+    <!-- Ingredient search -->
+    <string name="ingredients_title">Zutatensuche</string>
+    <string name="ingredients_subtitle">Was ist da? Die besten Treffer zuerst.</string>
+    <string name="ingredients_hint">z.\u00A0B. tomaten zwiebel #nudeln</string>
+    <string name="ingredients_empty">Gib eine oder mehrere Zutaten ein, getrennt durch Leerzeichen. Mit #tag werden Rezepte dieser Kategorie zuerst angezeigt.</string>
+    <string name="show_matches">Gefundene Zutaten anzeigen</string>
+    <string name="missing_tags">Ohne %s</string>
+    <string name="missing_some_tags">Ohne alle Tags (%s)</string>
+    <string name="none_with_tags">Keine passenden Rezepte mit %s.</string>
+    <string name="score">%1$d / %2$d</string>
+
+    <!-- Random recipe -->
+    <string name="random_title">Zufall</string>
+    <string name="random_subtitle">Was koche ich heute?</string>
+    <string name="random_next">Neuer Vorschlag</string>
+    <string name="random_filter">Einschränken</string>
+    <string name="random_filter_hint">Tags und Zutaten</string>
+    <plurals name="matching_count">
+        <item quantity="one">%d passendes Rezept</item>
+        <item quantity="other">%d passende Rezepte</item>
+    </plurals>
+
+    <!-- Help -->
+    <string name="help_list_title">Rezepte suchen</string>
+    <string name="help_list">Gesucht wird in Namen und Tags. Bei mehreren Wörtern müssen alle vorkommen. #tag findet genau diesen Tag. Die Suche gilt innerhalb des ausgewählten Tags.</string>
+    <string name="help_ingredients_title">Zutatensuche</string>
+    <string name="help_ingredients">Sortiert die Rezepte danach, wie viele der Zutaten sie enthalten. Mehrzahl und zusammengesetzte Wörter werden erkannt: zwiebel findet auch „Lauchzwiebeln“.\n\nhack* findet Wörter, die so beginnen, *öl Wörter, die so enden, und *kartoffel* Wörter, die es enthalten.</string>
+    <string name="help_random_title">Zufälliges Rezept</string>
+    <string name="help_random">Schlägt nur Rezepte vor, die alle angegebenen Tags und Zutaten enthalten.</string>
+</resources>

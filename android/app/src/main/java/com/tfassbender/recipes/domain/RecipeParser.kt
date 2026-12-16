@@ -35,7 +35,7 @@ object RecipeParser {
     private val markdown = Parser.builder().extensions(listOf(TablesExtension.create())).build()
 
     fun parse(content: String): Recipe {
-        val lines = content.removePrefix("﻿").lines()
+        val lines = content.removePrefix("\uFEFF").lines()
         val metadata = lines.map { METADATA_LINE.matchEntire(it) }.takeWhile { it != null }.filterNotNull()
         val tags = metadata.filter { it.groupValues[1] == "tags" }.flatMap { parseTags(it.groupValues[2]) }
         val images = metadata.filter { it.groupValues[1] == "image" }.mapNotNull { parseImage(it.groupValues[2]) }
