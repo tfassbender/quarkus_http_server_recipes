@@ -37,6 +37,10 @@ public class RecipesService {
         return index.html(name).orElseThrow(() -> new RecipeNotFoundException(name));
     }
 
+    public String getRawRecipe(String name) {
+        return index.raw(name).orElseThrow(() -> new RecipeNotFoundException(name));
+    }
+
     public IngredientSearchResponse searchByIngredients(String query) {
         return IngredientSearch.search(index.recipes(), IngredientSearch.Query.parse(query));
     }
@@ -61,9 +65,10 @@ public class RecipesService {
         List<IndexedRecipe> recipes = new ArrayList<>();
         for (Path file : files) {
             String name = stripExtension(file.getFileName().toString());
-            RecipeParser.ParsedRecipe parsed = RecipeParser.parse(Files.readString(file));
+            String content = Files.readString(file);
+            RecipeParser.ParsedRecipe parsed = RecipeParser.parse(content);
             RecipeSummary summary = new RecipeSummary(name, parsed.title(), parsed.tags(), parsed.images());
-            recipes.add(new IndexedRecipe(summary, formatter.toHtml(parsed.markdown()),
+            recipes.add(new IndexedRecipe(summary, formatter.toHtml(parsed.markdown()), content,
                     IngredientSearch.ingredientWords(parsed.ingredients())));
         }
         index = RecipeIndex.of(recipes);

@@ -25,4 +25,8 @@ record RecipeIndex(List<IndexedRecipe> recipes, Map<String, IndexedRecipe> byNam
     Optional<String> html(String name) {
         return Optional.ofNullable(byName.get(name)).map(IndexedRecipe::html);
     }
+
+    Optional<String> raw(String name) {
+        return Optional.ofNullable(byName.get(name)).map(IndexedRecipe::raw);
+    }
 }

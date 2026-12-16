@@ -3,6 +3,10 @@ package net.tfassbender.rest;
 import io.quarkus.test.junit.QuarkusTest;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
@@ -49,6 +53,34 @@ class RecipesResourceTest {
                 .statusCode(200)
                 .body(not(containsString("<script>")))
                 .body(containsString("&lt;script&gt;"));
+    }
+
+    @Test
+    void getRawRecipe_returnsTheUnchangedFile() throws IOException {
+        String file = Files.readString(Path.of("src/test/resources/recipes/spaghetti.txt"));
+
+        given()
+                .when().get("/recipes/spaghetti/raw")
+                .then()
+                .statusCode(200)
+                .contentType("text/plain;charset=UTF-8")
+                .body(equalTo(file));
+    }
+
+    @Test
+    void getRawRecipe_unknownName_returns404() {
+        given()
+                .when().get("/recipes/does-not-exist/raw")
+                .then()
+                .statusCode(404);
+    }
+
+    @Test
+    void getRawRecipe_pathTraversal_returns404() {
+        given()
+                .when().get("/recipes/..%2F..%2Fbuild.gradle/raw")
+                .then()
+                .statusCode(404);
     }
 
     @Test

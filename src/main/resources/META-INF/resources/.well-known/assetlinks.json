@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tfassbender.recipes",
+      "sha256_cert_fingerprints": ["5B:A0:E7:2E:A1:DE:01:F0:A1:BE:B3:C9:16:D1:08:FF:C3:17:93:C7:D6:6B:3B:36:A0:22:39:DB:0C:C6:46:11"]
+    }
+  }
+]

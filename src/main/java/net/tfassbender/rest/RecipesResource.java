@@ -46,4 +46,14 @@ public class RecipesResource {
     public String getRecipe(@PathParam("name") String name) {
         return service.getRecipeHtml(name);
     }
+
+    /**
+     * Returns the unchanged recipe file (metadata lines and markdown), which the Android app parses itself.
+     */
+    @GET
+    @Path("/{name}/raw")
+    @Produces(MediaType.TEXT_PLAIN)
+    public String getRawRecipe(@PathParam("name") String name) {
+        return service.getRawRecipe(name);
+    }
 }
